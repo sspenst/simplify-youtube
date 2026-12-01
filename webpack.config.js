@@ -3,6 +3,9 @@ const path = require('path');
 
 module.exports = {
   mode: 'production',
+  experiments: {
+    typescript: true,
+  },
   entry: {
     background: './src/background.ts',
     content: './src/content.ts',
@@ -14,11 +17,6 @@ module.exports = {
   },
   module: {
     rules: [
-      {
-        test: /\.ts$/,
-        use: 'ts-loader',
-        exclude: /node_modules/,
-      },
       {
         test: /\.css$/i,
         include: path.resolve(__dirname, 'src'),
