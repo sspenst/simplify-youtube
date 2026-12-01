@@ -43,6 +43,11 @@ rules with one attribute on the document root. Storage reads are asynchronous, s
 this minimizes startup delay without guaranteeing that preferences are applied
 before the first paint. No service worker or programmatic CSS injection is needed.
 
+## Development
+
+- `npm run build` checks types and builds the extension into `dist`, then exits.
+- `npm run dev` checks types and watches for changes, rebuilding into `dist`.
+
 ## Documentation
 
 ### `css/`

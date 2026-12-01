@@ -32,6 +32,7 @@ module.exports = {
           from: 'src',
           globOptions: {
             ignore: [
+              '**/.DS_Store',
               '**/*.ts',
               '**/*.svg',
               '**/popup.css',

@@ -3,7 +3,8 @@
   "version": "1.5.2",
   "description": "Simplify YouTube - Hide features you don't use",
   "scripts": {
-    "build": "npm run typecheck && webpack --config webpack.config.js --watch",
+    "build": "npm run typecheck && webpack --config webpack.config.js",
+    "dev": "npm run build -- --watch",
     "typecheck": "tsc --noEmit"
   },
   "engines": {
