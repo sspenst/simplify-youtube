@@ -1,0 +1,5 @@
+/* When both sections are visible, remove the border from whichever comes last. */
+ytd-guide-section-renderer:has(a[href="/premium"]):not(:has(~ ytd-guide-section-renderer a[href="/channel/UC-9-kyTW8ZkZNDHQJ6FgpwQ"])),
+ytd-guide-section-renderer:has(a[href="/channel/UC-9-kyTW8ZkZNDHQJ6FgpwQ"]):not(:has(~ ytd-guide-section-renderer a[href="/premium"])) {
+  border-bottom: 0 !important;
+}

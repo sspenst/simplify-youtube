@@ -6,14 +6,15 @@ export const CSS_FILES: Record<string, boolean> = {
   subscriptions: true,
   channels: true,
   you: true,
+  'your-channel': true,
   history: true,
   playlists: true,
   'watch-later': true,
   'liked-videos': true,
   'your-videos': true,
   'your-clips': true,
-  explore: true,
   more: true,
+  explore: true,
   voice: true,
   create: true,
   'filter-buttons': true,
@@ -30,8 +31,9 @@ export const DYNAMIC_CSS_FILES = [
   'home-shorts-border',
   'subscriptions-border', 
   'you-border',
-  'explore-border',
   'more-border',
+  'explore-border',
+  'explore-more-border',
 ];
 
 // Get all CSS files that should be enabled by default
@@ -52,7 +54,10 @@ export function calculateDynamicPreferences(prefs: Record<string, boolean>): Rec
   if (!prefs.footer) {
     // Determine which section is the bottom visible one
     // Remember: true = section is visible, false = section is hidden
-    if (prefs.more) {
+    if (prefs.more && prefs.explore) {
+      // Either section may appear last in YouTube's current layout.
+      dynamicPrefs['explore-more-border'] = false;
+    } else if (prefs.more) {
       // More section is visible, so it's the bottom - remove its border
       dynamicPrefs['more-border'] = false;
     } else if (prefs.explore) {

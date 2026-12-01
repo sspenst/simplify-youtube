@@ -12,14 +12,15 @@
 - Subscriptions
 - Channels
 - You
+- Your channel
 - History
 - Playlists
 - Watch later
 - Liked videos
 - Your videos
-- Your clips
-- Explore
+- Clips
 - More from YouTube
+- Explore
 - Footer
 - Voice search
 - Create
