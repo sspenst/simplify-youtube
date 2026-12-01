@@ -1,5 +1,6 @@
 const CopyPlugin = require('copy-webpack-plugin');
 const path = require('path');
+const postcss = require('postcss');
 
 module.exports = {
   mode: 'production',
@@ -7,13 +8,13 @@ module.exports = {
     typescript: true,
   },
   entry: {
-    background: './src/background.ts',
     content: './src/content.ts',
     popup: './src/popup.ts',
   },
   output: {
     path: path.resolve(__dirname, 'dist'),
     filename: '[name].bundle.js',
+    clean: true,
   },
   module: {
     rules: [
@@ -34,7 +35,30 @@ module.exports = {
               '**/*.ts',
               '**/*.svg',
               '**/popup.css',
+              '**/css/**',
             ]
+          },
+        },
+        {
+          from: 'src/css/*.css',
+          to: 'content.css',
+          transformAll(assets) {
+            return assets
+              .sort((a, b) => a.sourceFilename.localeCompare(b.sourceFilename))
+              .map((asset) => {
+                const preference = path.basename(asset.absoluteFilename, '.css');
+                const css = postcss.parse(asset.data.toString());
+
+                css.walkRules((rule) => {
+                  // Keep specificity unchanged and handle commas inside :has().
+                  rule.selectors = rule.selectors.map((selector) =>
+                    `:where(html[data-simplify-youtube-hidden~="${preference}"]) ${selector}`
+                  );
+                });
+
+                return css.toString();
+              })
+              .join('\n');
           },
         },
       ],
