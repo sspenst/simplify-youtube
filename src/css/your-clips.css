@@ -1,3 +1,3 @@
-ytd-guide-section-renderer:nth-of-type(3) > div#items > ytd-guide-collapsible-section-entry-renderer > div#section-items > ytd-guide-collapsible-entry-renderer {
+ytd-guide-entry-renderer:has(> a:is([href="/feed/clips"], [title="Clips"], [title="Your clips"])) {
   display: none !important;
 }

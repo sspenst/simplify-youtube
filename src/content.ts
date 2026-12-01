@@ -1,11 +1,21 @@
-import { getDefaultPreferences, calculateDynamicPreferences, DYNAMIC_CSS_FILES } from './prefs';
+import { getDefaultPreferences, calculateDynamicPreferences } from './prefs';
 
 const prefs: Record<string, boolean> = getDefaultPreferences();
-let dynamicPrefs: Record<string, boolean> = {};
+let initialized = false;
+const pendingUpdates: Record<string, boolean> = {};
 
-// Initialize dynamic preferences to default state
-for (const dynamicFile of DYNAMIC_CSS_FILES) {
-  dynamicPrefs[dynamicFile] = true;
+function applyPreferences() {
+  if (!document.documentElement) {
+    return;
+  }
+
+  const allPrefs = { ...prefs, ...calculateDynamicPreferences(prefs) };
+  const hidden = Object.keys(allPrefs).filter((key) => !allPrefs[key]).join(' ');
+
+  // Chrome has already injected the CSS. Enable all matching rules together.
+  if (document.documentElement.getAttribute('data-simplify-youtube-hidden') !== hidden) {
+    document.documentElement.setAttribute('data-simplify-youtube-hidden', hidden);
+  }
 }
 
 let originalLogoOnclick: ((this: GlobalEventHandlers, ev: PointerEvent) => any) | null | undefined = undefined;
@@ -65,7 +75,11 @@ function clean() {
     }
 
     logo.onclick = getLogoOnclick();
+
+    return true;
   }
+
+  return false;
 }
 
 chrome.storage.onChanged.addListener((changes, area) => {
@@ -73,41 +87,48 @@ chrome.storage.onChanged.addListener((changes, area) => {
     return;
   }
 
-  const updates: Record<string, boolean> = {};
-
   for (const key in prefs) {
     if (key in changes) {
-      updates[key] = prefs[key] = changes[key].newValue as boolean;
+      const value = changes[key].newValue;
+      const preference = typeof value === 'boolean' ? value : getDefaultPreferences()[key];
+
+      prefs[key] = preference;
+
+      if (!initialized) {
+        pendingUpdates[key] = preference;
+      }
     }
   }
 
-  // Calculate new dynamic preferences and only include changes
-  const newDynamicPrefs = calculateDynamicPreferences(prefs);
-
-  for (const dynamicKey in newDynamicPrefs) {
-    if (newDynamicPrefs[dynamicKey] !== dynamicPrefs[dynamicKey]) {
-      updates[dynamicKey] = dynamicPrefs[dynamicKey] = newDynamicPrefs[dynamicKey];
-    }
+  if (initialized) {
+    applyPreferences();
+    clean();
   }
-
-  chrome.runtime.sendMessage(updates);
-
-  clean();
 });
 
 chrome.storage.local.get(Object.keys(prefs), (data) => {
   for (const key in prefs) {
-    if (data[key] !== undefined) {
-      prefs[key] = data[key] as boolean;
+    if (typeof data[key] === 'boolean') {
+      prefs[key] = data[key];
     }
   }
 
-  // Calculate and set initial dynamic preferences
-  dynamicPrefs = calculateDynamicPreferences(prefs);
+  // Changes received during the initial read must win over its older snapshot.
+  Object.assign(prefs, pendingUpdates);
+  initialized = true;
 
-  const allPrefs = { ...prefs, ...dynamicPrefs };
+  applyPreferences();
 
-  chrome.runtime.sendMessage(allPrefs);
+  // At document_start, YouTube's logo (or even the root element) may not exist yet.
+  if (!clean()) {
+    const observer = new MutationObserver(() => {
+      applyPreferences();
 
-  clean();
+      if (clean()) {
+        observer.disconnect();
+      }
+    });
+
+    observer.observe(document, { childList: true, subtree: true });
+  }
 });

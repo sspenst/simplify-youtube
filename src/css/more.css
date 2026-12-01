@@ -4,6 +4,6 @@ ytd-guide-downloads-entry-renderer {
 }
 
 /* more from youtube section */
-ytd-guide-section-renderer:nth-of-type(5) {
+ytd-guide-section-renderer:has(a[href="/premium"]) {
   display: none !important;
 }

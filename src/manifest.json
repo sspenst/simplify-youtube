@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Simplify YouTube",
   "description": "Hide features you don't use",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "action": {
     "default_icon": {
       "16": "img/icon-16.png",
@@ -19,19 +19,14 @@
     "128": "img/icon-128.png"
   },
   "permissions": [
-    "scripting",
     "storage"
   ],
-  "background": {
-    "service_worker": "background.bundle.js"
-  },
   "content_scripts": [
     {
+      "css": ["content.css"],
       "js": ["content.bundle.js"],
-      "matches": ["https://www.youtube.com/*"]
+      "matches": ["https://www.youtube.com/*"],
+      "run_at": "document_start"
     }
-  ],
-  "host_permissions": [
-    "https://www.youtube.com/*"
   ]
 }

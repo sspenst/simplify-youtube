@@ -1,0 +1,3 @@
+ytd-guide-entry-renderer:has(> a[title="Your channel"]) {
+  display: none !important;
+}
