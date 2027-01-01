@@ -1,8 +1,4 @@
-ytd-mini-guide-entry-renderer:nth-of-type(2) {
-  display: none !important;
-}
-
-ytd-guide-section-renderer:nth-of-type(1) > div#items > ytd-guide-entry-renderer:nth-of-type(2) {
+:is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer):has(> a:is([href="/shorts"], [href^="/shorts/"], [title="Shorts"], [aria-label="Shorts"])) {
   display: none !important;
 }
 

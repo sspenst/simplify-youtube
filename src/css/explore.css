@@ -1,4 +1,0 @@
-/* Identify Explore by its Music link, independently of section order. */
-ytd-guide-section-renderer:has(a[href="/channel/UC-9-kyTW8ZkZNDHQJ6FgpwQ"]) {
-  display: none !important;
-}

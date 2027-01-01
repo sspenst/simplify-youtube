@@ -1,9 +1,5 @@
-/* downloads link */
-ytd-guide-downloads-entry-renderer {
-  display: none !important;
-}
-
-/* more from youtube section */
-ytd-guide-section-renderer:has(a[href="/premium"]) {
+/* More now contains both YouTube products and Explore links. */
+ytd-guide-collapsible-section-entry-renderer:has(> #header a[title="More"], > #section-items > ytd-guide-entry-renderer > a[href="/premium"]),
+ytd-mini-guide-entry-renderer:has(> a[aria-label="More"]) {
   display: none !important;
 }

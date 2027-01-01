@@ -1,7 +1,5 @@
-ytd-mini-guide-entry-renderer:nth-of-type(4) {
-  display: none !important;
-}
-
-ytd-guide-section-renderer:nth-of-type(3) {
+/* Hide the dropdown with all personal links, as well as its mini-guide entry. */
+ytd-guide-collapsible-section-entry-renderer:has(> #header a:is([href="/feed/you"], [href="/feed/library"], [title="You"])),
+:is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer):has(> a:is([href="/feed/you"], [href="/feed/library"], [title="You"], [aria-label="You"])) {
   display: none !important;
 }

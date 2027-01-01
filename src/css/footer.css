@@ -1,7 +1,4 @@
-ytd-guide-section-renderer:nth-of-type(6) {
-  display: none !important;
-}
-
-div#footer {
+/* Terms, Privacy, and the footer's More menu. */
+ytd-guide-renderer > #footer {
   display: none !important;
 }

@@ -1,3 +1,0 @@
-ytd-guide-entry-renderer:has(> a[href="/feed/playlists"], > a[title="Playlists"]) {
-  display: none !important;
-}

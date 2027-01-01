@@ -5,6 +5,7 @@ const postcss = require('postcss');
 module.exports = {
   mode: 'production',
   experiments: {
+    css: true,
     typescript: true,
   },
   entry: {
@@ -14,6 +15,7 @@ module.exports = {
   output: {
     path: path.resolve(__dirname, 'dist'),
     filename: '[name].bundle.js',
+    cssFilename: '[name].css',
     clean: true,
   },
   module: {
@@ -21,7 +23,8 @@ module.exports = {
       {
         test: /\.css$/i,
         include: path.resolve(__dirname, 'src'),
-        use: ['style-loader', 'css-loader', 'postcss-loader'],
+        type: 'css/auto',
+        use: ['postcss-loader'],
       },
     ],
   },
@@ -65,9 +68,6 @@ module.exports = {
       ],
     }),
   ],
-  resolve: {
-    extensions: ['.ts'],
-  },
   watchOptions: {
     ignored: ['**/dist', '**/node_modules']
   }

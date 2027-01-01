@@ -1,3 +1,0 @@
-ytd-guide-entry-renderer:has(> a[href="/playlist?list=WL"], > a[title="Watch later"]) {
-  display: none !important;
-}

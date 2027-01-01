@@ -1,3 +1,0 @@
-ytd-guide-entry-renderer:has(> a:is([href="/feed/clips"], [title="Clips"], [title="Your clips"])) {
-  display: none !important;
-}

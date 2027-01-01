@@ -1,3 +1,0 @@
-ytd-guide-entry-renderer:has(> a[href="/feed/history"], > a[title="History"]) {
-  display: none !important;
-}

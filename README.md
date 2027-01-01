@@ -9,18 +9,9 @@
 - Guide
 - Home
 - Shorts
-- Subscriptions
-- Channels
 - You
-- Your channel
-- History
-- Playlists
-- Watch later
-- Liked videos
-- Your videos
-- Clips
-- More from YouTube
-- Explore
+- Subscriptions
+- More
 - Footer
 - Voice search
 - Create
@@ -45,8 +36,14 @@ before the first paint. No service worker or programmatic CSS injection is neede
 
 ## Development
 
+Requires Node.js 22.18.0 or newer. Run `npm ci` to install dependencies.
+
 - `npm run build` checks types and builds the extension into `dist`, then exits.
 - `npm run dev` checks types and watches for changes, rebuilding into `dist`.
+- `npm outdated` checks for dependency updates; `npm update` installs updates within the declared version ranges. Major upgrades need an explicit version change and a compatibility check.
+
+Webpack handles TypeScript and CSS directly. PostCSS runs Tailwind for the popup,
+and Webpack emits `popup.css`, which the popup loads as a stylesheet.
 
 ## Documentation
 
@@ -58,7 +55,7 @@ before the first paint. No service worker or programmatic CSS injection is neede
 ### `content.ts`
 
 - Content scripts monitor the stored preferences with `chrome.storage.onChanged.addListener`
-- Each tab updates one document-root attribute to apply preference changes, including conditional border rules
+- Each tab updates one document-root attribute to apply preference changes
 - JavaScript is executed to update the DOM when CSS is not enough
 
 ### `prefs.ts`

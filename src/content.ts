@@ -1,4 +1,4 @@
-import { getDefaultPreferences, calculateDynamicPreferences } from './prefs';
+import { getDefaultPreferences } from './prefs';
 
 const prefs: Record<string, boolean> = getDefaultPreferences();
 let initialized = false;
@@ -9,8 +9,7 @@ function applyPreferences() {
     return;
   }
 
-  const allPrefs = { ...prefs, ...calculateDynamicPreferences(prefs) };
-  const hidden = Object.keys(allPrefs).filter((key) => !allPrefs[key]).join(' ');
+  const hidden = Object.keys(prefs).filter((key) => !prefs[key]).join(' ');
 
   // Chrome has already injected the CSS. Enable all matching rules together.
   if (document.documentElement.getAttribute('data-simplify-youtube-hidden') !== hidden) {
